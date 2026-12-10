@@ -3,7 +3,7 @@
 bootstrap uncertainty over both axes.
 
 The axes are never collapsed into a single primary score (OSF decision 14).
-Tiers are recomputed here from the census by the pre-registered rule rather
+Tiers are recomputed here from the census by the pre-specified rule rather
 than taken from the provisional column.
 
 Usage:
@@ -23,7 +23,7 @@ NOT_A_TARGET = {"PATHWAY-LEVEL", "SPATIAL-SIGNATURE", "THY1-PANEL"}
 
 
 def assign_tier(group):
-    """Pre-registered tiering (OSF decision 6).
+    """Pre-specified tiering (OSF decision 6).
 
     Tier A: >=2 non-overlapping cohorts AND >=2 distinct modalities AND >=1
             functional validation.
@@ -33,7 +33,7 @@ def assign_tier(group):
 
     Cohort independence is approximated by distinct source identifiers. Where
     two rows share a source the cohort is counted once, which scores the node
-    at the lower tier - the pre-registered response to overlap ambiguity
+    at the lower tier - the pre-specified response to overlap ambiguity
     (decision 7).
     """
     cohorts = group.source_id.nunique()

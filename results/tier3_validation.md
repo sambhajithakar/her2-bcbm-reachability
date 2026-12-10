@@ -1,6 +1,6 @@
 # Tier 3 predictor: fitted, and measured on held-out compounds
 
-Source: B3DB classification set. 7807 labelled records, 7805 parsed by RDKit (100.0%). Stratified 70/30 split, seed 20261013. Held-out n = 2342, BBB+ base rate 63.5%.
+Source: B3DB classification set. 7807 labelled records, 7805 parsed by RDKit (100.0%). Stratified 70/30 split, seed 20261013. Held-out n = 2342, BBB+ base rate 63.5%. No query compounds were withheld; see the v2 run for the applied model's own discrimination.
 
 | predictor | held-out ROC AUC |
 |---|---|
@@ -26,10 +26,8 @@ Calibration on the held-out split, by quantile bin:
 | 0.887 | 0.884 |
 | 0.935 | 0.911 |
 
-## Why this is implemented but not applied
+## What this predictor is, and what it is not
 
-Tier 3 exists in the protocol for agents that Tiers 1 and 2 leave unresolved. In this run that is 13 real agents: neratinib, paxalisib, everolimus, capivasertib, olaparib, selumetinib, bemcentinib, selpercatinib, galunisertib, two ADCs and pembrolizumab twice.
+Tier 3 is the last resort in the registered order: physicochemical prediction, used only for small molecules and only where clinical pharmacokinetics and B3DB are both empty. The agents it is applied to, and their predicted probabilities, are in `tier3_applied.md`.
 
-**None of them can be scored here, because a predictor needs a structure and no structure source is reachable from this environment.** PubChem, ChEMBL and the NCBI E-utilities are all denied by the network policy; only raw.githubusercontent.com resolves. Writing SMILES strings from memory is not an option: a silently wrong structure would produce a confident and wrong reachability score, which is precisely the failure the provenance labels exist to prevent. Those agents therefore stay `unknown`.
-
-Two further limits apply even once structures are available. The descriptors are tumour-agnostic and say nothing about efflux liability, which is the mechanism that demoted the CDK4/6 inhibitors on clinical evidence. And they are undefined for antibodies and ADCs, so the four unresolved biologics are outside the predictor's domain regardless.
+Two limits survive having the structures. The descriptors are tumour-agnostic and say nothing about efflux liability, which is the mechanism that demoted the CDK4/6 inhibitors on clinical evidence, so a compound can score well here and still be pumped out at the barrier. And they are undefined for antibodies and antibody-drug conjugates, so the four unresolved biologics are outside the predictor's domain regardless.

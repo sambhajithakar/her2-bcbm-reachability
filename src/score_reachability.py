@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Axis 2: tiered, modality- and compartment-aware CNS reachability scoring.
 
-Implements the pre-registered rules (OSF decisions 9-13, 31-32) without
+Implements the pre-specified rules (OSF decisions 9-13, 31-32) without
 deviation. Nothing is imputed: an agent that no evidence tier resolves is
 labelled `unknown` and carries no score.
 
@@ -45,6 +45,10 @@ TIER1 = {
     "clinical-pk-not-efflux-limited": ("Medium-High", "clinical-PK"),
     "clinical-pk-efflux-limited": ("Low-Medium", "clinical-PK"),
     "barrier-model-assessed": ("Medium", "barrier-model"),
+    # Added 10 December 2026, logged as a protocol amendment. Two Tier 1 situations the
+    # original key set could not express, found by the per-agent Tier 1 search of that date.
+    "clinical-pk-target-site-measured": ("Medium-High", "clinical-PK"),
+    "conflicting-tier1": ("Medium", "conflicting"),
 }
 
 # logBB thresholds for Tier 2 quantitative records.
@@ -87,7 +91,7 @@ def lookup(index, agent):
 
 
 def score_agent(row, reg, cls):
-    """Apply the tiers in the pre-registered order and stop at the first that
+    """Apply the tiers in the pre-specified order and stop at the first that
     resolves. Returns (category, provenance, tier, detail)."""
     agent = row["agent"]
     evidence = (row.get("t1_evidence") or "none").strip()

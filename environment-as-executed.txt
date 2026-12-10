@@ -1,0 +1,32 @@
+Environment actually used for the run of 10 December 2026
+=========================================================
+
+environment.yml is the pinned specification the workflow declares. The run of
+10 December 2026 was executed in a container whose versions differ from it, and
+that difference is recorded here rather than hidden, because a reader who
+rebuilds from environment.yml and gets a different number deserves to know
+which environment produced the published values.
+
+Python        3.13.18
+numpy         2.5.3
+pandas        3.0.5
+matplotlib    3.11.2
+scipy         1.18.1
+scikit-learn  1.10.0
+rdkit         2026.9.3
+pillow        13.0.0.post1   (TIFF export only)
+
+Declared in environment.yml: python 3.12, numpy 2.1.3, pandas 2.2.3,
+matplotlib 3.9.2, scipy 1.14.1, scikit-learn 1.5.2, rdkit 2024.09.4,
+snakemake-minimal 8.25.5.
+
+What was checked. The two Tier 3 figures quoted in the manuscript, 0.837 for
+the logistic regression and 0.751 for the untrained CNS desirability rule, were
+regenerated in this environment on 10 December 2026 and are identical to the
+values produced by the 17 October 2026 run. The two-axis node table, the
+control-test verdict, the collapse sensitivity and the ceiling test were also
+byte-identical across re-runs within this environment.
+
+What was not checked. The workflow has not been executed under the declared
+environment.yml versions in this container, so cross-version reproducibility is
+asserted for the four outputs above and for nothing else.

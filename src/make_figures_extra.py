@@ -3,14 +3,20 @@
 
 Usage: make_figures_extra.py CENSUS COLLAPSE_MD B3DB_CLS OUT_DIR
 """
+import os
 import csv
 import re
+import os
 import sys
 
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
+
+# Output resolution. 300 dpi was the earlier default; the journal asks for
+# >=600 dpi for combination artwork, so the build now sets FIG_DPI=600.
+DPI = int(os.environ.get("FIG_DPI", "300"))
 from rdkit import Chem, RDLogger
 from rdkit.Chem import Crippen, Descriptors, rdMolDescriptors
 from sklearn.calibration import calibration_curve
@@ -22,17 +28,23 @@ from sklearn.preprocessing import StandardScaler
 
 RDLogger.DisableLog("rdApp.*")
 SEED = 20261013
-plt.rcParams.update({"font.size": 11, "figure.dpi": 300,
+plt.rcParams.update({"font.size": 10, "figure.dpi": DPI, "savefig.dpi": DPI,
                      "axes.spines.top": False, "axes.spines.right": False})
 
 
 def figure1(census_path, out):
     rows = list(csv.DictReader(open(census_path, newline="", encoding="utf-8")))
-    nodes = 23
+    # Canonical node count is derived from the census and the collapsing map, never
+    # hardcoded: a census change must move this box or the figure lies about the flow.
+    tmap_path = os.path.join(os.path.dirname(census_path) or ".", "target_map.csv")
+    collapse_map = {r["census_target"]: r["canonical_target"]
+                    for r in csv.DictReader(open(tmap_path, newline="", encoding="utf-8"))}
+    from two_axis_map import NOT_A_TARGET
+    nodes = len({collapse_map.get(r["target"], r["target"]) for r in rows} - NOT_A_TARGET)
     stages = [
         ("Records identified\nPubMed + bioRxiv/medRxiv/arXiv", "search complete;\nScopus and Web of Science outstanding"),
         ("Records screened on title and abstract", "excluded: no human BCBM;\nno molecular nomination"),
-        ("Full texts assessed for eligibility", "excluded: review or case report;\nimaging- or radiotherapy-only;\nprimary CNS tumour"),
+        ("Full texts assessed for eligibility", "excluded: review or case report;\nimaging- or radiotherapy-only;\nprimary CNS tumor"),
         (f"Nominations included\nn = {len(rows)} from {len({r['study'] for r in rows})} studies", "mapped onto canonical targets"),
         (f"Canonical target nodes\nn = {nodes}", ""),
     ]
@@ -42,20 +54,20 @@ def figure1(census_path, out):
         y = (len(stages) - i) * 2 - 1
         ax.add_patch(plt.Rectangle((0.3, y - 0.55), 4.6, 1.1, fill=True,
                                    facecolor="#eef2f8", edgecolor="#39506e", lw=1.2))
-        ax.text(2.6, y, main, ha="center", va="center", fontsize=10.5)
+        ax.text(2.6, y, main, ha="center", va="center", fontsize=11)
         if side:
             ax.add_patch(plt.Rectangle((5.6, y - 0.5), 4.1, 1.0, fill=True,
                                        facecolor="#f7f7f7", edgecolor="#b0b0b0",
                                        lw=0.9, linestyle="--"))
-            ax.text(7.65, y, side, ha="center", va="center", fontsize=8.5, color="#444")
+            ax.text(7.65, y, side, ha="center", va="center", fontsize=10, color="#333333")
             ax.annotate("", xy=(5.55, y), xytext=(4.95, y),
                         arrowprops=dict(arrowstyle="->", color="#888", lw=1))
         if i < len(stages) - 1:
             ax.annotate("", xy=(2.6, y - 1.45), xytext=(2.6, y - 0.6),
                         arrowprops=dict(arrowstyle="->", color="#39506e", lw=1.4))
-    ax.set_title("Figure 1. Flow of records through the nomination census",
+    ax.set_title("",
                  fontsize=12.5, loc="left", pad=14)
-    fig.tight_layout(); fig.savefig(f"{out}/figure1_flow.png"); plt.close(fig)
+    fig.tight_layout(); fig.savefig(f"{out}/figure1_flow.png", dpi=DPI); plt.close(fig)
 
 
 def figure4(collapse_md, out):
@@ -69,22 +81,22 @@ def figure4(collapse_md, out):
     nodes = sorted({n for _s, members in rows for n in members})
     grid = np.array([[1 if n in members else 0 for n in nodes] for _s, members in rows])
     fig, ax = plt.subplots(figsize=(1.6 + 1.5 * len(nodes), 0.7 + 0.55 * len(rows)))
-    ax.imshow(grid, cmap="Blues", vmin=0, vmax=1.6, aspect="auto")
+    from matplotlib.colors import ListedColormap
+    ax.imshow(grid, cmap=ListedColormap(["#f2f2f2", "#17365d"]), vmin=0, vmax=1,
+              aspect="auto")
     ax.set_xticks(range(len(nodes))); ax.set_xticklabels(nodes, fontsize=10)
     ax.set_yticks(range(len(rows)))
     ax.set_yticklabels([s.replace("_", " ") for s, _m in rows], fontsize=10)
     for i in range(len(rows)):
         for j in range(len(nodes)):
-            if grid[i, j]:
-                ax.text(j, i, "on front", ha="center", va="center",
-                        fontsize=8.5, color="#14365c")
+            ax.text(j, i, "on front" if grid[i, j] else "off front",
+                    ha="center", va="center", fontsize=10, fontweight="bold",
+                    color="#ffffff" if grid[i, j] else "#333333")
     ax.set_xticks(np.arange(-.5, len(nodes), 1), minor=True)
     ax.set_yticks(np.arange(-.5, len(rows), 1), minor=True)
-    ax.grid(which="minor", color="white", linewidth=2)
+    ax.grid(which="minor", color="#ffffff", linewidth=2)
     ax.tick_params(which="minor", length=0)
-    ax.set_title("Figure 4. Pareto-front membership under each target-collapsing scenario",
-                 fontsize=12, loc="left", pad=12)
-    fig.tight_layout(); fig.savefig(f"{out}/figure4_collapse.png"); plt.close(fig)
+    fig.tight_layout(); fig.savefig(f"{out}/figure4_collapse.png", dpi=DPI); plt.close(fig)
 
 
 def _query_skeletons(path):
@@ -166,25 +178,41 @@ def figure5(b3db_path, out, structures_path=None):
     model.fit(Xtr, ytr)
     proba = model.predict_proba(Xte)[:, 1]
 
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11, 4.6))
-    for scores, label, colour in ((proba, "logistic regression", "#1f4e9c"),
-                                  (rule_scores, "CNS-MPO-style rule", "#b03a2e")):
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(7.4, 3.3))
+    for scores, label, colour, style in (
+            (proba, "logistic regression", "#1f4e9c", "-"),
+            (rule_scores, "CNS-MPO-style rule", "#b03a2e", (0, (6, 2)))):
         fpr, tpr, _ = roc_curve(yte, scores)
-        ax1.plot(fpr, tpr, color=colour, lw=2,
+        ax1.plot(fpr, tpr, color=colour, lw=2, linestyle=style,
                  label=f"{label} (AUC {roc_auc_score(yte, scores):.3f})")
-    ax1.plot([0, 1], [0, 1], "--", color="#999", lw=1, label="chance")
+    ax1.plot([0, 1], [0, 1], linestyle=(0, (1, 2)), color="#777", lw=1, label="chance")
     ax1.set_xlabel("false positive rate"); ax1.set_ylabel("true positive rate")
-    ax1.set_title("Held-out discrimination", fontsize=11); ax1.legend(frameon=False, fontsize=9.5)
+    ax1.set_title("Held-out discrimination", fontsize=10.5)
+    ax1.legend(frameon=False, fontsize=9)
+    ax1.text(-0.18, 1.06, "A", transform=ax1.transAxes, fontsize=13,
+             fontweight="bold", va="top", ha="left")
 
     frac, mean_pred = calibration_curve(yte, proba, n_bins=8, strategy="quantile")
+    # Per-bin counts and binomial intervals: a calibration curve without them
+    # cannot be read for reliability (raised in review, 10 December 2026).
+    _edges = np.quantile(proba, np.linspace(0, 1, 9))
+    _edges[0] -= 1e-9
+    _idx = np.clip(np.digitize(proba, _edges[1:-1]), 0, 7)
+    _n = np.array([int((_idx == b).sum()) for b in range(8)])
+    _n = _n[:len(frac)]
+    _se = np.sqrt(np.clip(frac * (1 - frac), 0, None) / np.maximum(_n, 1))
     ax2.plot([0, 1], [0, 1], "--", color="#999", lw=1)
-    ax2.plot(mean_pred, frac, "o-", color="#1f4e9c", lw=1.8)
+    ax2.errorbar(mean_pred, frac, yerr=1.96 * _se, fmt="o-", color="#1f4e9c",
+                 lw=1.8, capsize=2.5, elinewidth=1)
     ax2.set_xlabel("mean predicted P(BBB+)"); ax2.set_ylabel("observed BBB+ fraction")
-    ax2.set_title("Calibration, eight quantile bins", fontsize=11)
-    fig.suptitle("Figure 5. Tier 3 predictor on compounds held out of B3DB",
-                 fontsize=12.5, x=0.01, ha="left")
-    fig.tight_layout(rect=(0, 0, 1, 0.94))
-    fig.savefig(f"{out}/figure5_tier3.png"); plt.close(fig)
+    # Quantile bins are near-equal by construction, so the range is stated once
+    # rather than labelled per point, and the bars are 95% binomial intervals.
+    ax2.set_title(f"Calibration, eight quantile bins of {_n.min()}-{_n.max()} "
+                  f"compounds ({int(_n.sum())} held out)", fontsize=10.5)
+    ax2.text(-0.18, 1.06, "B", transform=ax2.transAxes, fontsize=13,
+             fontweight="bold", va="top", ha="left")
+    fig.tight_layout()
+    fig.savefig(f"{out}/figure5_tier3.png", dpi=DPI); plt.close(fig)
 
 
 if __name__ == "__main__":

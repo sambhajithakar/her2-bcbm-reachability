@@ -203,7 +203,7 @@ def main():
 
     lines = [
         "# Reachability re-scored with retrieved structures\n",
-        "Run 17 October 2026. Structures from ChEMBL "
+        "Run 17 October 2026, re-run 10 December 2026 on the amended agent table. Structures from ChEMBL "
         "(`data/structures.csv`), B3DB matched on the InChIKey skeleton after "
         "salt stripping and charge neutralisation.\n",
         f"- Structures accepted: {len(structures)} of "

@@ -1,9 +1,9 @@
 cff-version: 1.2.0
 doi: "10.5281/zenodo.23436838"
 message: "If you use this archive, please cite both the archive and the paper it supports."
-title: "HER2+ BCBM CNS-reachability-aware target prioritization: analysis archive"
-version: 1.0.0
-date-released: "2026-10-17"
+title: "Provenance-aware prioritization of therapeutic targets in breast cancer brain metastasis: analysis archive"
+version: 2.0.0
+date-released: "2026-12-10"
 license: MIT
 type: software
 authors:

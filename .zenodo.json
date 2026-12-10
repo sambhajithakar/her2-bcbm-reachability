@@ -1,7 +1,7 @@
 {
-  "title": "Machine-Learning-Assisted, CNS-Reachability-Aware Prioritization of Therapeutic Targets in HER2-Positive Breast Cancer Brain Metastasis: analysis code, nomination census and scoring outputs",
+  "title": "Provenance-Aware Computational Prioritization of Therapeutic Targets in Breast Cancer Brain Metastasis: analysis code, nomination census and scoring outputs",
   "upload_type": "software",
-  "description": "<p>Complete analysis archive for the manuscript \"Machine-Learning-Assisted, CNS-Reachability-Aware Prioritization of Therapeutic Targets in HER2-Positive Breast Cancer Brain Metastasis: A Replication Census and Two-Axis Evidence Map\" (submitted to the <em>Journal of the American Medical Informatics Association</em>, Research and Applications).</p><p>Contains the Snakemake pipeline and its conda environment, the nomination census of therapeutic-target nominations for breast cancer brain metastasis, the target-modality-agent table, the target-collapsing maps, every scoring output and log, the five manuscript figures at 300 dpi, and the study protocol with its dated deviations log. Every number reported in the manuscript is reproducible from this archive with a single command: <code>snakemake --cores 1 --use-conda</code>.</p><p>The archive is self-contained. It bundles the B3DB blood-brain barrier dataset (Meng et al., <em>Scientific Data</em> 2021, doi:10.1038/s41597-021-01069-5), which is released under CC0. Chemical structures were retrieved from ChEMBL on 17 October 2026 and the retrieved identifiers and SMILES are included.</p><p>No new human-subjects data are included. No controlled-access data are included.</p>",
+  "description": "<p>Complete analysis archive for the manuscript “Provenance-Aware Computational Prioritization of Therapeutic Targets in Breast Cancer Brain Metastasis: Integrating Biological Replication and CNS Reachability”, prepared for the <em>Journal of Neuro-Oncology</em>.</p><p><strong>Version 2.0.0 supersedes version 1.0.0 in substance, not only in wording.</strong> Version 1.0.0 archived an earlier analysis of 31 nominations and 42 target–modality–agent triples prepared for a different journal. This version holds 28 nominations and 38 triples, a per-agent re-search of the CNS reachability evidence carried out on 10 December 2026 that moved six triples in both directions, three new sensitivity analyses, and a pre-specified negative control test that now <strong>fails</strong> and is reported with its diagnosis rather than repaired. Numbers quoted in the manuscript should be checked against this version.</p><p>Contains the Snakemake pipeline and its conda environment (with a record of the environment the reported run actually used), the nomination census, the target–modality–agent table, the target-collapsing maps, every scoring output and log, the five manuscript figures at 600 dpi, and the study protocol with its dated deviations log. The protocol was never deposited in a public registry. Every number reported in the manuscript is reproducible from this archive with a single command: <code>snakemake --cores 1 --use-conda</code>.</p><p>Three results to know before reusing the method: the pre-specified control test fails; the Pareto front is not robust to aggregating agent scores by median or mean rather than maximum; and the four agents the Tier 3 regression is applied to sit inside the Williams leverage applicability domain but share no Bemis–Murcko scaffold with any training compound.</p><p>The archive is self-contained. It bundles the B3DB blood–brain barrier dataset (Meng et al., <em>Scientific Data</em> 2021, doi:10.1038/s41597-021-01069-5), which is released under CC0. Chemical structures were retrieved from ChEMBL on 17 October 2026 and the retrieved identifiers and SMILES are included.</p><p>No new human-subjects data are included. No controlled-access data are included.</p>",
   "creators": [
     {
       "name": "Thakar, Sambhaji Balaso",
@@ -20,13 +20,15 @@
     "therapeutic target prioritization",
     "blood-brain barrier",
     "CNS drug delivery",
+    "evidence provenance",
+    "Pareto front",
     "reproducible research",
     "Snakemake"
   ],
   "license": "mit",
   "access_right": "open",
   "language": "eng",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "related_identifiers": [
     {
       "identifier": "10.1038/s41597-021-01069-5",
@@ -34,5 +36,6 @@
       "resource_type": "dataset",
       "scheme": "doi"
     }
-  ]
+  ],
+  "publication_date": "2026-12-10"
 }
