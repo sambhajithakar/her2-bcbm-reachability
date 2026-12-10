@@ -11,8 +11,8 @@ computed outside it.
 
 > **Version 2.0.0 (10 December 2026) supersedes version 1.0.0 in substance, not only in
 > wording.** Version 1.0.0 archived an earlier analysis of **31 nominations and 42 triples**
-> prepared for a different journal; it is retained unchanged and keeps its own version DOI on
-> the Zenodo record. This version holds
+> prepared for a different journal; it is retained unchanged and stays citable at
+> [10.5281/zenodo.23436839](https://doi.org/10.5281/zenodo.23436839). This version holds
 > **28 nominations and 38 triples**, a per-agent re-search of the reachability evidence that
 > moved six scores in both directions, three new sensitivity analyses, and a **control test
 > that now fails**. If you are checking a number in the manuscript, check it against this
@@ -93,10 +93,11 @@ moved six of thirty-eight triples in both directions and broke the control test.
 ## Citing
 
 Archive DOI, all versions: [10.5281/zenodo.23436838](https://doi.org/10.5281/zenodo.23436838).
-The snapshot accompanying the current manuscript is **version 2.0.0**; version 1.0.0 archives
-the superseded analysis and keeps its own version DOI. Resolve the concept DOI above and pick
-the version you used. See `CITATION.cff`. Please cite both the archive version you used and the
-paper it supports.
+The snapshot accompanying the current manuscript is **version 2.0.0**,
+[10.5281/zenodo.25074179](https://doi.org/10.5281/zenodo.25074179); version 1.0.0,
+[10.5281/zenodo.23436839](https://doi.org/10.5281/zenodo.23436839), archives the superseded
+analysis. See `CITATION.cff`. Please cite both the archive version you used and the paper it
+supports.
 
 ## Licence
 
